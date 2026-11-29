@@ -80,6 +80,7 @@ test("read char reads one byte at a time", () => {
 test("every example program prints what the README says", () => {
   const examples: [file: string, input: string, output: string][] = [
     ["hello", "", "Hello, World!\n"],
+    ["golfed-hello", "", "Hello, World!\n"],
     ["hi-team", "", "hi team!\n"],
     ["countdown", "", "10 9 8 7 6 5 4 3 2 1 liftoff!\n"],
     ["add", "12 30", "42\n"],

@@ -118,15 +118,16 @@ runs. The step limit stops endless loops instead of letting them hang.
 
 ## Examples
 
-| File                        | Input   | Output                          |
-|-----------------------------|---------|---------------------------------|
-| `examples/hello.hiteam`     |         | `Hello, World!`                 |
-| `examples/hi-team.hiteam`   |         | `hi team!`                      |
-| `examples/countdown.hiteam` |         | `10 9 8 7 6 5 4 3 2 1 liftoff!` |
-| `examples/add.hiteam`       | `12 30` | `42`                            |
-| `examples/echo.hiteam`      | any     | the same text back              |
-| `examples/copy.hiteam`      |         | `ABC`                           |
-| `examples/multiply.hiteam`  | `6 7`   | `42`                            |
+| File                           | Input   | Output                          |
+|--------------------------------|---------|---------------------------------|
+| `examples/hello.hiteam`        |         | `Hello, World!`                 |
+| `examples/golfed-hello.hiteam` |         | `Hello, World!` in 64 commands  |
+| `examples/hi-team.hiteam`      |         | `hi team!`                      |
+| `examples/countdown.hiteam`    |         | `10 9 8 7 6 5 4 3 2 1 liftoff!` |
+| `examples/add.hiteam`          | `12 30` | `42`                            |
+| `examples/echo.hiteam`         | any     | the same text back              |
+| `examples/copy.hiteam`         |         | `ABC`                           |
+| `examples/multiply.hiteam`     | `6 7`   | `42`                            |
 
 `examples/stray-words.hiteam` and `examples/punctuation.hiteam` show how other
 text is ignored, and `examples/errors/` has programs that fail on purpose.
