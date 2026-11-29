@@ -1,0 +1,14 @@
+team Team
+  Reads two numbers and prints their sum (cells hold 0 to 255, so it wraps after that).
+  Try it with the input: 12 30
+team Team
+
+Team hi                     team Team  read the first number into cell 0  team Team
+hi team Team hi             team Team  read the second number into cell 1  team Team
+
+team team                   team Team  move cell 1 onto cell 0, one at a time  team Team
+  hi Hi hi Team hi hi hi team
+Team team
+
+hi Team Hi Team             team Team  print cell 0 as a number  team Team
+hi team Hi hi team hi       team Team  cell 1 is 0 now; make it 10 (newline) and print  team Team

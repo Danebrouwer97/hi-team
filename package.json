@@ -1,0 +1,32 @@
+{
+  "name": "hi-team",
+  "version": "1.0.0",
+  "description": "An interpreter for hi-team, an esoteric language written with only the words hi and team",
+  "scripts": {
+    "start": "node src/main.ts",
+    "dev": "node --watch-path=src --watch-path=examples src/main.ts",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "test:watch": "node --test --watch \"src/**/*.test.ts\"",
+    "typecheck": "tsc",
+    "typecheck:watch": "tsc --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.23.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}

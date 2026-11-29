@@ -1,0 +1,14 @@
+team Team
+  Copy: prints ABC. Each letter is the one before it, copied right and
+  plus 1. Then go to cell 0 jumps back to the start to print them.
+team Team
+
+Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi
+hi hi hi hi hi hi hi hi hi hi   team Team  cell 0 = 65, the letter A  team Team
+Team Hi hi team hi hi           team Team  copy it into cell 1, move there, make it B  team Team
+Team Hi hi team hi hi           team Team  copy that into cell 2, move there, make it C  team Team
+Team Team                       team Team  back to cell 0  team Team
+team hi hi team                 team Team  print A, move right  team Team
+team hi hi team                 team Team  print B, move right  team Team
+team hi                         team Team  print C  team Team
+Hi team Hi hi team hi           team Team  newline  team Team

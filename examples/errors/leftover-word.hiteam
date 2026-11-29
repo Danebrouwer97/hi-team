@@ -1,0 +1,4 @@
+team Team
+  Expected: error on line 4, a word left over at the end (odd number of words)
+team Team
+hi hi hi

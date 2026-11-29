@@ -1,0 +1,14 @@
+team Team
+  Everything other than the words is ignored, even words that sound like
+  commands (loop, clear, copy, home). So you can write notes right next to
+  the code. Prints 30.
+team Team
+
+Words like clear, copy and home are not commands here.
+hi hi hi hi hi hi, three
+team team: repeat while not zero
+  hi team, Hi hi; hi Team (back)
+  hi Hi, count down
+Team team. end of loop
+hi team Hi Team = print it
+Hi team, Hi hi, team hi: newline

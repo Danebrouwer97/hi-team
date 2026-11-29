@@ -1,0 +1,2 @@
+hi hi
+team Team  Expected: error on line 2, this comment is never closed, so hi

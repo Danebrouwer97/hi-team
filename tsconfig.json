@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    // Node runs the .ts files directly (type stripping), so tsc only type-checks.
+    "noEmit": true,
+    "target": "esnext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["esnext", "dom"],
+    "types": ["node"],
+
+    // Required for Node's type stripping: imports use .ts extensions,
+    // and only syntax that can be erased (no enums, namespaces, etc.) is allowed.
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

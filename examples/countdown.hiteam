@@ -1,0 +1,26 @@
+team Team
+  Countdown: prints 10 9 8 7 6 5 4 3 2 1 liftoff!
+  Cell 0 is the counter, cell 1 holds a space.
+team Team
+
+Hi hi                       team Team  cell 0 = 10  team Team
+hi team  Hi hi Hi hi Hi hi  hi hi hi hi
+                            team Team  cell 1 = 32, a space  team Team
+hi Team
+
+team team                   team Team  while cell 0 isn't 0  team Team
+  Hi Team                   team Team  print the counter  team Team
+  hi team team hi hi Team   team Team  print the space  team Team
+  hi Hi                     team Team  counter minus 1  team Team
+Team team
+
+hi team                     team Team  print liftoff! on cell 1  team Team
+Hi team Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi hi hi hi hi hi hi hi hi hi hi hi hi hi hi hi hi team hi
+Hi team Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi hi hi hi hi hi hi hi hi hi hi team hi
+Hi team Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi hi hi hi hi team hi
+Hi team Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi hi hi hi hi hi hi hi hi hi hi hi hi team hi
+Hi team Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi hi hi team hi
+Hi team Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi hi hi hi hi team hi
+Hi team Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi Hi hi hi hi hi hi team hi
+Hi team Hi hi Hi hi Hi hi hi hi hi hi hi hi team hi
+Hi team Hi hi team hi

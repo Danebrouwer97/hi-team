@@ -1,0 +1,25 @@
+team Team
+  Multiply: reads two numbers and prints their product, using a loop
+  inside a loop (cells hold 0 to 255, so it wraps after that).
+  Try it with the input: 6 7
+
+  Cell 0 counts down the first number, cell 1 keeps the second,
+  cell 2 is a working copy of it and cell 3 collects the answer.
+team Team
+
+Team hi                       team Team  read the first number into cell 0  team Team
+hi team Team hi               team Team  read the second number into cell 1  team Team
+hi Team
+
+team team                     team Team  repeat (first number) times:  team Team
+  hi team Team Hi             team Team  copy cell 1 into cell 2  team Team
+  hi team
+  team team                   team Team  add cell 2 to cell 3, one at a time  team Team
+    hi Hi hi team hi hi hi Team
+  Team team
+  Team Team hi Hi             team Team  back to cell 0 and count down  team Team
+Team team
+
+hi team hi team hi team       team Team  go to cell 3  team Team
+Hi Team                       team Team  print it as a number  team Team
+Hi team Hi hi team hi         team Team  newline  team Team

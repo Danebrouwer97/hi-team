@@ -1,0 +1,11 @@
+team Team
+  Words touching punctuation or other text still count, as long as the word
+  itself is exactly one of the four. Prints 42.
+team Team
+
+(Hi hi) (Hi hi) (Hi hi) (Hi hi)
+foo,hi hi bar,hi hi
+[Hi Team]
+hi-team
+x=Hi hi;
+team.hi!
