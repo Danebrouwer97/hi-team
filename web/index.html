@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>hi-team</title>
+    <meta
+      name="description"
+      content="Write and run programs in hi-team, a programming language with only two words: hi and team."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/web.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>hi team</h1>
+      <p>
+        A programming language with only two words. Capitals count, so
+        <code>hi</code>, <code>Hi</code>, <code>team</code> and
+        <code>Team</code> are four words, and every command is a pair of them.
+        All other text is ignored.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel editor" aria-labelledby="program-label">
+        <div class="panel-head">
+          <label id="program-label" for="program">Program</label>
+          <select id="example" aria-label="Load an example">
+            <option value="" disabled selected>Load an example…</option>
+          </select>
+        </div>
+        <div class="code">
+          <div id="current-line" hidden></div>
+          <pre id="gutter" aria-hidden="true">1</pre>
+          <textarea
+            id="program"
+            wrap="off"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="panel run" aria-label="Run">
+        <div class="panel-head">
+          <label for="input">Input</label>
+          <span class="hint">read by <code>team Hi</code> and <code>Team hi</code></span>
+        </div>
+        <textarea id="input" rows="3" spellcheck="false"></textarea>
+
+        <div class="buttons">
+          <button id="run" class="primary" type="button">
+            <span id="run-label">Run</span> <kbd id="shortcut">Ctrl+Enter</kbd>
+          </button>
+          <button id="step" type="button">Step</button>
+          <button id="stop" type="button" disabled>Stop</button>
+          <button id="explain" type="button" title="List each command and what it does, without running">
+            Explain
+          </button>
+          <label class="speed">
+            Speed
+            <select id="speed">
+              <option value="Infinity" selected>Fastest</option>
+              <option value="1000">1,000 steps/s</option>
+              <option value="100">100 steps/s</option>
+              <option value="20">20 steps/s</option>
+              <option value="5">5 steps/s</option>
+              <option value="1">1 step/s</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="machine" class="machine" hidden>
+          <div id="next" class="next"></div>
+          <ol id="cells" class="cells" aria-label="Cells around the pointer"></ol>
+        </div>
+
+        <div class="panel-head">
+          <h2>Output</h2>
+          <span id="status" role="status"></span>
+        </div>
+        <pre id="output"></pre>
+        <button id="error" class="error" type="button" hidden></button>
+      </section>
+    </main>
+
+    <details class="reference">
+      <summary>Commands</summary>
+      <p>The first word of a pair picks the row and the second picks the column.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">first ↓ / second →</th>
+              <th scope="col"><code>hi</code></th>
+              <th scope="col"><code>Hi</code></th>
+              <th scope="col"><code>team</code></th>
+              <th scope="col"><code>Team</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>hi</code></th>
+              <td>+1</td>
+              <td>−1</td>
+              <td>move right</td>
+              <td>move left</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>team</code></th>
+              <td>print char</td>
+              <td>read char</td>
+              <td>loop start</td>
+              <td>comment on/off</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>Hi</code></th>
+              <td>+10</td>
+              <td>−10</td>
+              <td>clear cell</td>
+              <td>print number</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>Team</code></th>
+              <td>read number</td>
+              <td>copy right</td>
+              <td>loop end</td>
+              <td>go to cell 0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>
+          A row of cells, each holding 0 to 255 (wrapping around), all starting
+          at 0. The pointer starts at cell 0; moving left of it is an error.
+        </li>
+        <li>
+          <code>team team</code> … <code>Team team</code> repeats what's between
+          them while the current cell isn't 0.
+        </li>
+        <li>
+          <code>team Team</code> starts a comment and the next
+          <code>team Team</code> ends it.
+        </li>
+        <li>
+          Read char takes one byte of input; read number skips spaces and reads
+          a whole number. At the end of the input both read 0.
+        </li>
+      </ul>
+    </details>
+  </body>
+</html>

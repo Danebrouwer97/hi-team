@@ -1,0 +1,5 @@
+team Team
+  Expected: prints 10, then an error on line 5, because there is no cell
+  to the left of cell 0. This one is only found while the program runs.
+team Team
+Hi hi Hi Team hi Team

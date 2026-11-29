@@ -1,0 +1,14 @@
+{
+  // Compiles the web page and the interpreter it uses to plain JavaScript in
+  // site/js/. Run through `pnpm build:web`.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "site/js",
+    "rootDir": "src",
+    // Browser only: a Node API used by mistake fails here.
+    "types": []
+  },
+  "include": [],
+  "files": ["src/web.ts"]
+}

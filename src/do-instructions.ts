@@ -20,11 +20,16 @@ function runtimeError(instruction: Instruction, problem: string) {
 // stops in about a second.
 export const DEFAULT_MAX_STEPS = 10_000_000;
 
-export function doInstructions(
+export type Machine = ReturnType<typeof createMachine>;
+
+// A running program that can be paused between steps. `run` does a batch of
+// steps and returns, so the web page can stay responsive and offer a Stop
+// button; `doInstructions` below just runs it to the end.
+export function createMachine(
   instructions: Instruction[],
   inputString = "",
   maxSteps = DEFAULT_MAX_STEPS,
-): string {
+) {
   const input = TEXT_ENCODER.encode(inputString);
   let inputIndex = 0;
 
@@ -36,19 +41,11 @@ export function doInstructions(
   };
 
   let index = 0;
-  const output: number[] = [];
   let steps = 0;
-  while (index < instructions.length) {
-    const instruction = instructions[index]!;
+  // Output since the last `takeOutput()`.
+  let output: number[] = [];
 
-    steps++;
-    if (steps > maxSteps) {
-      throw runtimeError(
-        instruction,
-        `was reached after ${maxSteps.toLocaleString("en-US")} steps, so the program was stopped (is there an endless loop?)`,
-      );
-    }
-
+  function step(instruction: Instruction) {
     switch (instruction.op) {
       case OP_CODES.inc:
         set(get() + 1);
@@ -87,7 +84,7 @@ export function doInstructions(
         break;
 
       // `index` is the partner's position. Jumping there and letting the
-      // `index++` below run lands on the command just after the partner.
+      // `index++` in `run` happen lands on the command just after the partner.
       case OP_CODES.loop:
         if (get() === 0) {
           index = instruction.index;
@@ -129,9 +126,60 @@ export function doInstructions(
         throw new Error(`Unknown instruction ${JSON.stringify(unhandled)}`);
       }
     }
-
-    index++;
   }
 
-  return TEXT_DECODER.decode(new Uint8Array(output));
+  return {
+    get steps() {
+      return steps;
+    },
+    get done() {
+      return index >= instructions.length;
+    },
+    // The instruction that runs next. After a ProgramError, the one that failed.
+    get next(): Instruction | undefined {
+      return instructions[index];
+    },
+    get pointer() {
+      return pointer;
+    },
+    // Cells the program has reached so far; any further right are still 0.
+    get cells(): readonly number[] {
+      return bytes;
+    },
+    // Runs at most `batch` more steps. Returns true once the program has
+    // finished. Throws a ProgramError if the program fails or runs more than
+    // `maxSteps` steps in total.
+    run(batch = Infinity): boolean {
+      const batchEnd = steps + batch;
+      while (index < instructions.length && steps < batchEnd) {
+        const instruction = instructions[index]!;
+        if (steps >= maxSteps) {
+          throw runtimeError(
+            instruction,
+            `was reached after ${maxSteps.toLocaleString("en-US")} steps, so the program was stopped (is there an endless loop?)`,
+          );
+        }
+        steps++;
+        step(instruction);
+        index++;
+      }
+      return index >= instructions.length;
+    },
+    // The bytes printed since the last call.
+    takeOutput(): Uint8Array<ArrayBuffer> {
+      const taken = new Uint8Array(output);
+      output = [];
+      return taken;
+    },
+  };
+}
+
+export function doInstructions(
+  instructions: Instruction[],
+  inputString = "",
+  maxSteps = DEFAULT_MAX_STEPS,
+): string {
+  const machine = createMachine(instructions, inputString, maxSteps);
+  machine.run();
+  return TEXT_DECODER.decode(machine.takeOutput());
 }

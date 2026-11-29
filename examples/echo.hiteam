@@ -1,6 +1,6 @@
 team Team
   Echo: prints its input back, one byte at a time, until the input runs out.
-  Try it with: echo "hello" | pnpm start examples/echo.hiteam
+  Try it with the input: hello
 team Team
 
 team Hi              team Team  read the first character  team Team

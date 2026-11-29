@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     // Node runs the .ts files directly (type stripping), so tsc only type-checks.
+    // tsconfig.web.json extends this to compile the web page to JavaScript.
     "noEmit": true,
     "target": "esnext",
     "module": "nodenext",
@@ -19,5 +20,5 @@
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true
   },
-  "include": ["src"]
+  "include": ["src", "scripts"]
 }

@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { toParsed } from "./to-parsed.ts";
 import { toInstructions } from "./to-instructions.ts";
-import { doInstructions } from "./do-instructions.ts";
+import { createMachine, doInstructions } from "./do-instructions.ts";
+import { TEXT_DECODER } from "./byte.ts";
 import { explainInstructions } from "./explain.ts";
 
 const run = (src: string, input = "", maxSteps?: number) =>
@@ -118,4 +119,43 @@ test("explain mode lists each command and what it does", () => {
       "4  line 4  Team team  loop end (if the cell isn't 0, go back to after 2)",
     ].join("\n"),
   );
+});
+
+test("a machine can run in batches and gives the same output", () => {
+  const src = readFileSync(new URL("../examples/countdown.hiteam", import.meta.url), "utf-8");
+  const machine = createMachine(toInstructions(toParsed(src)));
+  let output = "";
+  let batches = 0;
+  while (!machine.run(7)) {
+    output += TEXT_DECODER.decode(machine.takeOutput());
+    batches++;
+  }
+  output += TEXT_DECODER.decode(machine.takeOutput());
+  assert.equal(output, "10 9 8 7 6 5 4 3 2 1 liftoff!\n");
+  assert.ok(batches > 1);
+  assert.ok(machine.done);
+});
+
+test("a machine counts steps and keeps output from before an error", () => {
+  const machine = createMachine(toInstructions(toParsed("Hi hi Hi Team hi Team")));
+  assert.throws(() => machine.run(), /moved left of cell 0/);
+  assert.equal(machine.steps, 3);
+  assert.equal(TEXT_DECODER.decode(machine.takeOutput()), "10");
+});
+
+test("a machine with no step limit keeps going until stopped", () => {
+  const machine = createMachine(toInstructions(toParsed("hi hi team team Team team")), "", Infinity);
+  assert.equal(machine.run(20_000_000), false);
+  assert.equal(machine.steps, 20_000_000);
+});
+
+test("a machine shows its next command, pointer and cells between steps", () => {
+  const machine = createMachine(toInstructions(toParsed("Hi hi Team Hi\nhi team hi hi")));
+  assert.equal(machine.next?.op, "inc10");
+  machine.run(2);
+  assert.deepEqual([machine.next?.op, machine.next?.row], ["right", 1]);
+  machine.run(2);
+  assert.equal(machine.next, undefined);
+  assert.equal(machine.pointer, 1);
+  assert.deepEqual(machine.cells, [10, 11]);
 });

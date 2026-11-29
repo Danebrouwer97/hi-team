@@ -22,8 +22,9 @@ Hi team Hi hi team hi  then a newline
 
 This prints `30`.
 
-This repository is an interpreter for hi-team, written in TypeScript for
-Node.js.
+This repository is an interpreter for hi-team, written in TypeScript. You can
+run programs from the terminal with Node.js, or on a web page where you can
+write a program, load the examples and run it in the browser.
 
 ## Running a program
 
@@ -130,12 +131,44 @@ runs. The step limit stops endless loops instead of letting them hang.
 `examples/stray-words.hiteam` and `examples/punctuation.hiteam` show how other
 text is ignored, and `examples/errors/` has programs that fail on purpose.
 
+## The web page
+
+The web page has a program editor with line numbers, a box for input, Run,
+Step, Stop and Explain buttons, and every program in `examples/`. It has no
+step limit: a program runs a few thousand steps at a time so the page stays
+responsive, and Stop ends an endless loop. Clicking an error selects the line
+it's about.
+
+To watch a program work, pick a slower speed or press Step (⌘/Ctrl+Shift+Enter)
+to run one command at a time. Run turns into Pause while a program runs. When
+paused or running slowly, the page highlights the line of the next command
+and shows the cells around the pointer.
+
+To try it locally:
+
+```sh
+pnpm web    # builds into site/ and serves it on http://localhost:8000
+```
+
+`pnpm build:web` only builds. It copies `web/` into `site/`, writes the
+examples to `site/examples.json` and compiles `src/web.ts` and the
+interpreter to JavaScript in `site/js/` (Pages can't run TypeScript).
+
+### Publishing on GitHub Pages
+
+[.github/workflows/pages.yml](.github/workflows/pages.yml) typechecks, tests,
+builds and publishes the page on every push to `main`. Before the first push,
+open the repository's **Settings → Pages** and set **Source** to **GitHub
+Actions**. The page then appears at `https://<your-user>.github.io/hi-team/`.
+On a free account the repository has to be public.
+
 ## Development
 
 ```sh
 pnpm test        # run all tests
 pnpm typecheck   # check types with tsc
 pnpm dev examples/hello.hiteam   # rerun whenever src/ or examples/ changes
+pnpm web         # build and serve the web page
 ```
 
 The interpreter runs in three stages, each in its own file under `src/`:
@@ -144,7 +177,10 @@ The interpreter runs in three stages, each in its own file under `src/`:
    commands and drops comments.
 2. [to-instructions.ts](src/to-instructions.ts) turns the commands into a
    list of instructions and matches up each loop's start and end.
-3. [do-instructions.ts](src/do-instructions.ts) runs the instructions.
+3. [do-instructions.ts](src/do-instructions.ts) runs the instructions. Its
+   `createMachine` can run a program in batches of steps, which the web page
+   uses to stay responsive.
 
-[main.ts](src/main.ts) is the command-line entry point, and it is the only
-file that reads files or prints to the terminal.
+Two entry points use them: [main.ts](src/main.ts) for the terminal and
+[web.ts](src/web.ts) for the web page (with [web/](web/) holding its HTML and
+CSS). They are the only files that read input or show output.

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { toParsed } from "./to-parsed.ts";
 import { toInstructions } from "./to-instructions.ts";
-import { doInstructions } from "./do-instructions.ts";
+import { createMachine } from "./do-instructions.ts";
 import { explainInstructions } from "./explain.ts";
 import { ProgramError } from "./error.ts";
 import { OP_CODES, type Instruction } from "./language.ts";
@@ -64,7 +64,13 @@ function main(args: string[]): number {
     // Only touch stdin if the program reads input: on a terminal, reading
     // it waits until Ctrl-D, which would make every other program hang.
     const input = readsInput(instructions) ? readFileSync(0, "utf-8") : "";
-    process.stdout.write(doInstructions(instructions, input));
+    const machine = createMachine(instructions, input);
+    try {
+      machine.run();
+    } finally {
+      // Whatever the program printed before failing is still worth seeing.
+      process.stdout.write(machine.takeOutput());
+    }
     return 0;
   } catch (error) {
     // Mistakes in the hi-team program get a plain message; anything else

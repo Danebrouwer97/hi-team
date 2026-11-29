@@ -40,6 +40,13 @@ test("program errors print one line to stderr and exit 1", () => {
   assert.equal(code, 1);
 });
 
+test("output printed before a runtime error is kept", () => {
+  const { stdout, stderr, code } = cli(["examples/errors/left-of-cell-0.hiteam"]);
+  assert.equal(stdout, "10");
+  assert.equal(stderr, 'Line 5: "hi Team" moved left of cell 0\n');
+  assert.equal(code, 1);
+});
+
 test("a missing file or no file at all exits 1", () => {
   assert.match(cli(["examples/missing.hiteam"]).stderr, /Could not read/);
   assert.equal(cli(["examples/missing.hiteam"]).code, 1);

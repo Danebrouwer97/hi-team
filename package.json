@@ -8,7 +8,9 @@
     "test": "node --test \"src/**/*.test.ts\"",
     "test:watch": "node --test --watch \"src/**/*.test.ts\"",
     "typecheck": "tsc",
-    "typecheck:watch": "tsc --watch"
+    "typecheck:watch": "tsc --watch",
+    "build:web": "node scripts/build-web.ts && tsc -p tsconfig.web.json",
+    "web": "pnpm build:web && node scripts/serve.ts"
   },
   "keywords": [],
   "author": "",

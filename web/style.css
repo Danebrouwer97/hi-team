@@ -1,0 +1,424 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --text: #1d1d1b;
+  --muted: #6b6b66;
+  --border: #dcdcd6;
+  --accent: #2f6fdb;
+  --accent-text: #ffffff;
+  --error: #b42318;
+  --error-bg: #fdecea;
+  --code-bg: #fbfbf9;
+  --highlight: rgba(47, 111, 219, 0.14);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --surface: #1f1f1d;
+    --text: #ecece8;
+    --muted: #9a9a93;
+    --border: #3a3a36;
+    --accent: #6b9cf0;
+    --accent-text: #0f1520;
+    --error: #ff8a7a;
+    --error-bg: #3a1d1a;
+    --code-bg: #1a1a18;
+    --highlight: rgba(107, 156, 240, 0.2);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header,
+main,
+.reference {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin: 4px 0 20px;
+  max-width: 70ch;
+  color: var(--muted);
+}
+
+code,
+kbd,
+textarea,
+pre {
+  font-family: var(--mono);
+}
+
+code {
+  font-size: 0.92em;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  body {
+    padding: 16px;
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.panel-head label,
+.panel-head h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hint,
+#status {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+/* Program editor: a line-number gutter beside a textarea that doesn't wrap,
+   so gutter line N always sits next to program line N. */
+.code {
+  position: relative;
+  display: flex;
+  height: min(70vh, 640px);
+  min-height: 240px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+.code:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+#gutter,
+#program {
+  margin: 0;
+  padding: 10px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+#gutter {
+  flex: none;
+  min-width: 3.5em;
+  padding-right: 10px;
+  padding-left: 8px;
+  overflow: hidden;
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+}
+
+#program {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-left: 12px;
+  padding-right: 12px;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: inherit;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+}
+
+/* Marks the line of the command that runs next, behind the transparent
+   textarea. web.ts sets its top from the line number and scroll position. */
+#current-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: var(--highlight);
+  border-left: 3px solid var(--accent);
+  pointer-events: none;
+}
+
+#current-line[hidden] {
+  display: none;
+}
+
+#input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+#input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+select,
+button {
+  font: inherit;
+  font-size: 0.9rem;
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  padding: 5px 10px;
+}
+
+select {
+  max-width: 60%;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  padding-inline: 16px;
+}
+
+kbd {
+  margin-left: 6px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.speed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.speed select {
+  max-width: none;
+}
+
+/* The machine while a program runs or is paused: the next command, and the
+   cells around the pointer. */
+.machine[hidden] {
+  display: none;
+}
+
+.machine {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.next {
+  min-height: 1.5em;
+  font-size: 0.9rem;
+}
+
+.next code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--highlight);
+}
+
+.next .muted {
+  color: var(--muted);
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cells li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  font-family: var(--mono);
+  line-height: 1.25;
+}
+
+.cells li.current {
+  border-color: var(--accent);
+  background: var(--highlight);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.cells .index,
+.cells .char {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.cells .value {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.cells .char {
+  min-height: 1.25em;
+}
+
+#output {
+  margin: 0;
+  min-height: 160px;
+  max-height: 50vh;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+button.error {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-color: var(--error);
+  background: var(--error-bg);
+  color: var(--error);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+button.error[hidden] {
+  display: none;
+}
+
+.reference {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.reference summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.reference p,
+.reference ul {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.reference li + li {
+  margin-top: 4px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead th {
+  font-weight: 600;
+}
+
+tbody th {
+  font-weight: 600;
+}
