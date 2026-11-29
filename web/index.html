@@ -27,9 +27,14 @@
       <section class="panel editor" aria-labelledby="program-label">
         <div class="panel-head">
           <label id="program-label" for="program">Program</label>
-          <select id="example" aria-label="Load an example">
-            <option value="" disabled selected>Load an example…</option>
-          </select>
+          <div class="head-actions">
+            <select id="example" aria-label="Load an example">
+              <option value="" disabled selected>Load an example…</option>
+            </select>
+            <button id="share" type="button" title="Copy a link that opens this program, with its input, and runs it">
+              Share link
+            </button>
+          </div>
         </div>
         <div class="code">
           <div id="current-line" hidden></div>

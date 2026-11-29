@@ -219,8 +219,16 @@ button {
   padding: 5px 10px;
 }
 
-select {
-  max-width: 60%;
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.head-actions select {
+  min-width: 0;
+  max-width: 14em;
 }
 
 button {

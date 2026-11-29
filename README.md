@@ -61,7 +61,7 @@ Line 1: "hi Team" moved left of cell 0
 The first word of a pair picks the row and the second word picks the column:
 
 | first word ↓ / second → | `hi`        | `Hi`       | `team`     | `Team`         |
-|-------------------------|-------------|------------|------------|----------------|
+| ----------------------- | ----------- | ---------- | ---------- | -------------- |
 | **`hi`**                | +1          | −1         | move right | move left      |
 | **`team`**              | print char  | read char  | loop start | comment on/off |
 | **`Hi`**                | +10         | −10        | clear cell | print number   |
@@ -105,14 +105,14 @@ So `hi hi` adds 1 to the current cell, and `Hi Team` prints it as a number.
 
 ### Errors
 
-| Problem                                              | Example                    |
-|------------------------------------------------------|----------------------------|
-| A word left over at the end (an odd number of words) | `hi hi hi`                 |
-| A loop start with no loop end                        | `team team`                |
-| A loop end with no loop start                        | `Team team`                |
-| A comment that's never closed                        | `team Team say hi`         |
-| Moving left of cell 0                                | `hi Team`                  |
-| read number gets something that isn't a number       | `Team hi` with input `abc` |
+| Problem                                              | Example                     |
+| ---------------------------------------------------- | --------------------------- |
+| A word left over at the end (an odd number of words) | `hi hi hi`                  |
+| A loop start with no loop end                        | `team team`                 |
+| A loop end with no loop start                        | `Team team`                 |
+| A comment that's never closed                        | `team Team say hi`          |
+| Moving left of cell 0                                | `hi Team`                   |
+| read number gets something that isn't a number       | `Team hi` with input `abc`  |
 | The program runs more than 10 million steps          | `hi hi team team Team team` |
 
 The first four are found before the program runs. The others happen while it
@@ -121,7 +121,7 @@ runs. The step limit stops endless loops instead of letting them hang.
 ## Examples
 
 | File                           | Input   | Output                          |
-|--------------------------------|---------|---------------------------------|
+| ------------------------------ | ------- | ------------------------------- |
 | `examples/hello.hiteam`        |         | `Hello, World!`                 |
 | `examples/golfed-hello.hiteam` |         | `Hello, World!` in 64 commands  |
 | `examples/hi-team.hiteam`      |         | `hi team!`                      |
@@ -146,6 +146,11 @@ To watch a program work, pick a slower speed or press Step (⌘/Ctrl+Shift+Enter
 to run one command at a time. Run turns into Pause while a program runs. When
 paused or running slowly, the page highlights the line of the next command
 and shows the cells around the pointer.
+
+**Share link** copies a link with the program, its input and the speed packed
+into it. Opening the link loads the program and runs it, so there's nothing to
+copy and paste. The program is compressed and base64-encoded into the part of
+the address after `#`, which browsers never send to the server.
 
 To try it locally:
 

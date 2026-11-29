@@ -2,6 +2,7 @@
 import { createMachine, type Machine } from "./do-instructions.ts";
 import { ProgramError } from "./error.ts";
 import { explainInstructions } from "./explain.ts";
+import { decodeShare, encodeShare } from "./share.ts";
 import {
   CODE_KIND_TO_TOKEN,
   OP_DESCRIPTIONS,
@@ -52,6 +53,7 @@ const output = element<HTMLPreElement>("output");
 const status = element<HTMLSpanElement>("status");
 const errorButton = element<HTMLButtonElement>("error");
 const shortcut = element<HTMLElement>("shortcut");
+const shareButton = element<HTMLButtonElement>("share");
 
 const formatSteps = (steps: number) =>
   `${steps.toLocaleString("en-US")} step${steps === 1 ? "" : "s"}`;
@@ -409,6 +411,7 @@ let examples: Example[] = [];
 
 function showExample(example: Example) {
   stop();
+  forgetShareLink();
   program.value = example.source;
   input.value = example.input;
   program.scrollTop = 0;
@@ -441,12 +444,84 @@ async function loadExamples(): Promise<void> {
   }
 }
 
+// ---- Share links ----------------------------------------------------------
+
+// Once the page no longer shows the link's program, drop the "#…" from the
+// address, so reloading shows your own (saved) work instead of the link's.
+function forgetShareLink() {
+  if (location.hash.length > 1) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+
+// Opens the program in the address's "#…", if there is one. It isn't saved
+// over your own program unless you edit it.
+async function openShareLink(): Promise<boolean> {
+  let shared;
+  try {
+    shared = await decodeShare(location.hash);
+  } catch (error) {
+    console.error(error);
+    clearOutput();
+    status.textContent = "This link's program couldn't be read";
+    forgetShareLink();
+    return false;
+  }
+  if (!shared) return false;
+
+  stop();
+  program.value = shared.program;
+  input.value = shared.input;
+  if ([...speedSelect.options].some((option) => option.value === shared.speed)) {
+    speedSelect.value = shared.speed!;
+  }
+  exampleSelect.value = "";
+  program.scrollTop = 0;
+  updateGutter();
+  clearOutput();
+  status.textContent = "Opened from a shared link";
+  if (shared.run) play();
+  return true;
+}
+
+let shareLabelTimer: ReturnType<typeof setTimeout> | undefined;
+
+async function share() {
+  const hash = await encodeShare({
+    program: program.value,
+    input: input.value,
+    speed: speed() === Infinity ? undefined : speedSelect.value,
+    run: true,
+  });
+  const url = `${location.origin}${location.pathname}#${hash}`;
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    // Clipboard blocked: show the link so it can be copied by hand.
+    stop();
+    clearOutput();
+    output.textContent = url;
+    status.textContent = "Copy this link to share the program";
+    return;
+  }
+  shareButton.textContent = "Link copied";
+  shareButton.title = `Copied a ${url.length.toLocaleString("en-US")}-character link`;
+  clearTimeout(shareLabelTimer);
+  shareLabelTimer = setTimeout(() => {
+    shareButton.textContent = "Share link";
+  }, 2000);
+}
+
 // ---- Wiring ---------------------------------------------------------------
 
 runButton.addEventListener("click", toggleRun);
 stepButton.addEventListener("click", step);
 stopButton.addEventListener("click", stop);
 explainButton.addEventListener("click", explain);
+shareButton.addEventListener("click", share);
+window.addEventListener("hashchange", () => {
+  openShareLink();
+});
 errorButton.addEventListener("click", () => {
   const line = Number(errorButton.dataset.line);
   if (line) selectLine(line);
@@ -469,6 +544,7 @@ program.addEventListener("input", () => {
     end(session, "ended", `Stopped after ${formatSteps(session.machine.steps)}: the program was edited`);
     highlightRow(undefined);
   }
+  forgetShareLink();
   updateGutter();
   save();
 });
@@ -476,7 +552,10 @@ program.addEventListener("scroll", () => {
   gutter.scrollTop = program.scrollTop;
   positionHighlight();
 });
-input.addEventListener("input", save);
+input.addEventListener("input", () => {
+  forgetShareLink();
+  save();
+});
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 const modifier = isMac ? "⌘" : "Ctrl+";
@@ -501,17 +580,24 @@ if (saved) {
 updateGutter();
 updateControls();
 
-loadExamples().then(
-  () => {
-    const hello = examples.findIndex((example) => example.name === "hello");
-    if (!saved && examples[hello]) {
-      exampleSelect.value = String(hello);
-      showExample(examples[hello]);
-    }
-  },
-  (error) => {
-    console.error(error);
-    exampleSelect.disabled = true;
-    exampleSelect.title = "The examples couldn't be loaded";
-  },
-);
+async function start() {
+  const [examplesLoaded, openedLink] = await Promise.all([
+    loadExamples().then(
+      () => true,
+      (error) => {
+        console.error(error);
+        exampleSelect.disabled = true;
+        exampleSelect.title = "The examples couldn't be loaded";
+        return false;
+      },
+    ),
+    openShareLink(),
+  ]);
+  // A first visit with no link starts with hello.
+  const hello = examples.findIndex((example) => example.name === "hello");
+  if (examplesLoaded && !saved && !openedLink && examples[hello]) {
+    exampleSelect.value = String(hello);
+    showExample(examples[hello]);
+  }
+}
+start();
