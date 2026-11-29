@@ -3,6 +3,8 @@
 hi-team is a tiny esoteric programming language in which every program is
 written with just two words: **hi** and **team**.
 
+**[Try it in your browser →](https://danebrouwer97.github.io/hi-team/)**
+
 Capital letters count, so there are really four words (`hi`, `Hi`, `team` and
 `Team`). Every command is a pair of them, which gives 16 commands. A program
 works on a row of number cells, adding, moving, looping and printing, much
@@ -160,8 +162,9 @@ interpreter to JavaScript in `site/js/` (Pages can't run TypeScript).
 [.github/workflows/pages.yml](.github/workflows/pages.yml) typechecks, tests,
 builds and publishes the page on every push to `main`. Before the first push,
 open the repository's **Settings → Pages** and set **Source** to **GitHub
-Actions**. The page then appears at `https://<your-user>.github.io/hi-team/`.
-On a free account the repository has to be public.
+Actions**. The page then appears at `https://<your-user>.github.io/hi-team/`
+([this repository's page](https://danebrouwer97.github.io/hi-team/)). On a
+free account the repository has to be public.
 
 ## Development
 
