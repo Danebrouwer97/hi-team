@@ -421,7 +421,9 @@ function showExample(example: Example) {
 }
 
 async function loadExamples(): Promise<void> {
-  const response = await fetch("examples.json");
+  // The build adds ?v=<version> to this script's URL; reuse it so a new
+  // deploy never gets yesterday's cached examples.
+  const response = await fetch(`examples.json${new URL(import.meta.url).search}`);
   if (!response.ok) throw new Error(`examples.json: ${response.status}`);
   examples = [
     { name: "blank", source: "", input: "" },

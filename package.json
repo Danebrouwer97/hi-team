@@ -9,7 +9,7 @@
     "test:watch": "node --test --watch \"src/**/*.test.ts\"",
     "typecheck": "tsc",
     "typecheck:watch": "tsc --watch",
-    "build:web": "node scripts/build-web.ts && tsc -p tsconfig.web.json",
+    "build:web": "node scripts/build-web.ts",
     "web": "pnpm build:web && node scripts/serve.ts"
   },
   "keywords": [],

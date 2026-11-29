@@ -160,7 +160,9 @@ pnpm web    # builds into site/ and serves it on http://localhost:8000
 
 `pnpm build:web` only builds. It copies `web/` into `site/`, writes the
 examples to `site/examples.json` and compiles `src/web.ts` and the
-interpreter to JavaScript in `site/js/` (Pages can't run TypeScript).
+interpreter to JavaScript in `site/js/` (Pages can't run TypeScript). It
+adds a version to the URLs between those files, so a browser never mixes a
+new page with old, cached scripts after a deploy.
 
 ### Publishing on GitHub Pages
 

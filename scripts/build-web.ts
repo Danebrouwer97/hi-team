@@ -2,7 +2,13 @@
 //   site/index.html, style.css   copied from web/
 //   site/examples.json           every program in examples/
 //   site/js/*.js                 src/web.ts and the interpreter, compiled by
-//                                tsc -p tsconfig.web.json (run after this)
+//                                tsc -p tsconfig.web.json
+// Then it tags every URL between those files with a version, ?v=<hash of
+// the files>. GitHub Pages lets browsers cache files for 10 minutes, so
+// without it, a visitor could get a new index.html with old, cached
+// JavaScript right after a deploy.
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
   cpSync,
   readdirSync,
@@ -37,4 +43,41 @@ const examples = files.map((file) => {
 });
 writeFileSync(path.join(site, "examples.json"), JSON.stringify(examples));
 
-console.log(`Copied web/ and ${examples.length} examples into site/`);
+execFileSync(path.join(root, "node_modules/.bin/tsc"), ["-p", "tsconfig.web.json"], {
+  cwd: root,
+  stdio: "inherit",
+});
+
+// ---- Versioned URLs -------------------------------------------------------
+
+const siteFiles = readdirSync(site, { recursive: true, encoding: "utf-8" })
+  .map((file) => path.join(site, file))
+  .filter((file) => /\.(html|css|js|json)$/.test(file))
+  .sort();
+const hash = createHash("sha256");
+for (const file of siteFiles) hash.update(readFileSync(file));
+const version = hash.digest("hex").slice(0, 10);
+
+const rewrite = (file: string, change: (text: string) => string) => {
+  const before = readFileSync(file, "utf-8");
+  const after = change(before);
+  if (after === before) throw new Error(`Found no URLs to version in ${file}`);
+  writeFileSync(file, after);
+};
+
+// The page's stylesheet and script.
+rewrite(path.join(site, "index.html"), (html) =>
+  html.replace(/(href="style\.css|src="js\/web\.js)"/g, `$1?v=${version}"`),
+);
+// Imports between the scripts, so the whole set updates together. web.js
+// reads its own ?v= and adds it when it fetches examples.json.
+const jsDir = path.join(site, "js");
+for (const file of readdirSync(jsDir)) {
+  const text = readFileSync(path.join(jsDir, file), "utf-8");
+  if (!/from "\.\//.test(text)) continue;
+  rewrite(path.join(jsDir, file), (js) =>
+    js.replace(/(from "\.\/[\w-]+\.js)"/g, `$1?v=${version}"`),
+  );
+}
+
+console.log(`Built site/ with ${examples.length} examples, version ${version}`);
