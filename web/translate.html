@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Translate text to hi-team</title>
+    <meta
+      name="description"
+      content="Type some text and get a hi-team program that prints it, ready to copy and paste."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/translate-page.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="back"><a href="./">← Write and run programs</a></nav>
+      <h1>Translate text to hi team</h1>
+      <p>
+        Type some text and get a hi-team program that prints it. Copy the
+        program to paste it anywhere, or open it in the editor to run it.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="text-label">
+        <div class="panel-head">
+          <label id="text-label" for="text">Text</label>
+        </div>
+        <textarea id="text" class="plain" rows="12" spellcheck="false"></textarea>
+      </section>
+
+      <section class="panel" aria-labelledby="translation-label">
+        <div class="panel-head">
+          <label id="translation-label" for="translation">hi-team program</label>
+          <span id="count" class="hint" role="status"></span>
+        </div>
+        <textarea id="translation" class="plain" rows="12" readonly spellcheck="false"></textarea>
+        <div class="buttons">
+          <button id="copy" class="primary" type="button">Copy program</button>
+          <a id="open" class="button" href="./">Open in the editor</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

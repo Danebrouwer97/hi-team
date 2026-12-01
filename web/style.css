@@ -192,7 +192,8 @@ main {
   display: none;
 }
 
-#input {
+#input,
+textarea.plain {
   width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--border);
@@ -203,13 +204,15 @@ main {
   resize: vertical;
 }
 
-#input:focus {
+#input:focus,
+textarea.plain:focus {
   outline: 2px solid var(--accent);
   outline-offset: -1px;
 }
 
 select,
-button {
+button,
+a.button {
   font: inherit;
   font-size: 0.9rem;
   color: inherit;
@@ -429,4 +432,37 @@ thead th {
 
 tbody th {
   font-weight: 600;
+}
+
+/* Links between the pages. */
+a {
+  color: var(--accent);
+}
+
+header nav {
+  font-size: 0.9rem;
+}
+
+header nav.back {
+  margin-bottom: 4px;
+}
+
+header nav.next-page {
+  margin: -12px 0 20px;
+}
+
+/* A link that looks like a button. */
+a.button {
+  display: inline-block;
+  text-decoration: none;
+  line-height: normal;
+}
+
+/* The translate page's boxes: wrapped, since a translation's lines are
+   long. */
+textarea.plain {
+  min-height: 240px;
+  resize: vertical;
+  line-height: 20px;
+  overflow-wrap: anywhere;
 }

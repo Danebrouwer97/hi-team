@@ -152,6 +152,13 @@ into it. Opening the link loads the program and runs it, so there's nothing to
 copy and paste. The program is compressed and base64-encoded into the part of
 the address after `#`, which browsers never send to the server.
 
+**Translate text to hi team** (`translate.html`) turns any text into a
+program that prints it, ready to copy and paste or open in the editor. It
+works in cell 0 only: for each byte of the text it uses the fewest +10, −10,
++1, −1 and clear cell commands to reach it, then prints it. Each line of the
+text becomes one line of the program. The translator is
+[translate.ts](src/translate.ts).
+
 To try it locally:
 
 ```sh
@@ -159,7 +166,7 @@ pnpm web    # builds into site/ and serves it on http://localhost:8000
 ```
 
 `pnpm build:web` only builds. It copies `web/` into `site/`, writes the
-examples to `site/examples.json` and compiles `src/web.ts` and the
+examples to `site/examples.json` and compiles the pages' scripts and the
 interpreter to JavaScript in `site/js/` (Pages can't run TypeScript). It
 adds a version to the URLs between those files, so a browser never mixes a
 new page with old, cached scripts after a deploy.
@@ -192,6 +199,8 @@ The interpreter runs in three stages, each in its own file under `src/`:
    `createMachine` can run a program in batches of steps, which the web page
    uses to stay responsive.
 
-Two entry points use them: [main.ts](src/main.ts) for the terminal and
-[web.ts](src/web.ts) for the web page (with [web/](web/) holding its HTML and
-CSS). They are the only files that read input or show output.
+Three entry points use them: [main.ts](src/main.ts) for the terminal,
+[web.ts](src/web.ts) for the web page and
+[translate-page.ts](src/translate-page.ts) for the translate page (with
+[web/](web/) holding their HTML and CSS). They are the only files that read
+input or show output.

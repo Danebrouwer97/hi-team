@@ -1,7 +1,7 @@
 // Builds the web page into site/, ready for GitHub Pages:
-//   site/index.html, style.css   copied from web/
+//   site/*.html, style.css       copied from web/
 //   site/examples.json           every program in examples/
-//   site/js/*.js                 src/web.ts and the interpreter, compiled by
+//   site/js/*.js                 the pages' scripts and the interpreter, compiled by
 //                                tsc -p tsconfig.web.json
 // Then it tags every URL between those files with a version, ?v=<hash of
 // the files>. GitHub Pages lets browsers cache files for 10 minutes, so
@@ -65,10 +65,12 @@ const rewrite = (file: string, change: (text: string) => string) => {
   writeFileSync(file, after);
 };
 
-// The page's stylesheet and script.
-rewrite(path.join(site, "index.html"), (html) =>
-  html.replace(/(href="style\.css|src="js\/web\.js)"/g, `$1?v=${version}"`),
-);
+// Each page's stylesheet and script.
+for (const file of readdirSync(site).filter((file) => file.endsWith(".html"))) {
+  rewrite(path.join(site, file), (html) =>
+    html.replace(/(href="style\.css|src="js\/[\w-]+\.js)"/g, `$1?v=${version}"`),
+  );
+}
 // Imports between the scripts, so the whole set updates together. web.js
 // reads its own ?v= and adds it when it fetches examples.json.
 const jsDir = path.join(site, "js");

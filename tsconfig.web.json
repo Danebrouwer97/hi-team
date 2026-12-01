@@ -10,5 +10,5 @@
     "types": []
   },
   "include": [],
-  "files": ["src/web.ts"]
+  "files": ["src/web.ts", "src/translate-page.ts"]
 }
